@@ -1,0 +1,10 @@
+description "MindTheGame all-ages movement puzzle adventure";
+
+uses
+	Ctrl/Lib;
+
+file
+	main.cpp;
+
+mainconfig
+	"" = "GUI";
