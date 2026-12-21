@@ -1,0 +1,5 @@
+description "Headless MindTheGame world and movement rules";
+
+file
+	GameCore.h,
+	GameCore.cpp;

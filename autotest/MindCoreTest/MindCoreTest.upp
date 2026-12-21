@@ -1,0 +1,7 @@
+description "Automated tests for MindTheGame headless core";
+
+uses
+	MindCore;
+
+file
+	MindCoreTest.cpp;
