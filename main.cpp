@@ -1,5 +1,6 @@
 #include <Ctrl/Lib/CtrlLib.h>
 #include <cmath>
+#include <MindCore/GameCore.h>
 
 using namespace Upp;
 
@@ -62,6 +63,7 @@ Vector<String> MakeMap(Area area)
 }
 
 class GameWindow : public TopWindow {
+	MindTheGame::World world;
 	Screen screen = Screen::Title;
 	Area area = Area::City;
 	Player player;
@@ -141,7 +143,8 @@ void GameWindow::AdvanceArea()
 void GameWindow::Tick()
 {
 	if(screen == Screen::Playing) {
-		elapsed += 0.02;
+		world.Tick(0.02);
+		elapsed = world.elapsed;
 		if(moving && (player.vx != 0 || player.vy != 0)) {
 			double nx = player.x + player.vx * 0.005;
 			double ny = player.y + player.vy * 0.005;
@@ -176,15 +179,15 @@ bool GameWindow::Key(dword key, int)
 	switch(key) {
 	case K_LEFT: dx = -1; break; case K_RIGHT: dx = 1; break;
 	case K_UP: dy = -1; break; case K_DOWN: dy = 1; break;
-	case 'a': case 'A': moving = true; if(player.vx == 0 && player.vy == 0) player.vy = -4; Action("Run"); break;
+	case 'a': case 'A': world.Apply(MindTheGame::Command::Run); moving = true; if(player.vx == 0 && player.vy == 0) player.vy = -4; Action("Run"); break;
 	case 's': case 'S': { double t = player.vx; player.vx = player.vy; player.vy = -t; Action("Turn left"); break; }
 	case 'd': case 'D': { double t = player.vx; player.vx = -player.vy; player.vy = t; Action("Turn right"); break; }
-	case 'f': case 'F': if(player.jump == 0) { player.jump = 0.5; player.jump_time = 0; Action("Jump"); } break;
-	case 'q': case 'Q': if(player.jump > 0) { player.jump += 0.35; Action("Extend jump"); } break;
-	case 'w': case 'W': moving = false; player.vx = player.vy = 0; Action("Stop"); break;
-	case 'e': case 'E': Action("Use"); message = "Hello there!"; break;
-	case 'z': case 'Z': rotation = (rotation + 3) % 4; Action("Rotate map"); break;
-	case 'x': case 'X': rotation = (rotation + 1) % 4; Action("Rotate map"); break;
+	case 'f': case 'F': world.Apply(MindTheGame::Command::Jump); if(player.jump == 0) { player.jump = 0.5; player.jump_time = 0; Action("Jump"); } break;
+	case 'q': case 'Q': world.Apply(MindTheGame::Command::ExtendJump); if(player.jump > 0) { player.jump += 0.35; Action("Extend jump"); } break;
+	case 'w': case 'W': world.Apply(MindTheGame::Command::Stop); moving = false; player.vx = player.vy = 0; Action("Stop"); break;
+	case 'e': case 'E': world.Apply(MindTheGame::Command::Use); Action("Use"); message = "Hello there!"; break;
+	case 'z': case 'Z': world.Apply(MindTheGame::Command::RotateLeft); rotation = (rotation + 3) % 4; Action("Rotate map"); break;
+	case 'x': case 'X': world.Apply(MindTheGame::Command::RotateRight); rotation = (rotation + 1) % 4; Action("Rotate map"); break;
 	default: return true;
 	}
 	if(dx || dy) SetDirection(dx, dy);

@@ -1,7 +1,8 @@
 description "MindTheGame all-ages movement puzzle adventure";
 
 uses
-	Ctrl/Lib;
+	Ctrl/Lib,
+	MindCore;
 
 file
 	main.cpp;
