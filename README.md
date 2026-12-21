@@ -1,19 +1,42 @@
 # MindTheGame
 
-How far can you get on a handful of commands? Rotate the city, start a run,
-jump a fence and nudge sideways in midair to line up with the school door.
+MindTheGame is an all-ages movement puzzle adventure for Linux desktop,
+written in C++ with the OuluBSD Ultimate++ fork. It takes visual inspiration
+from colorful Game Boy Color era adventures and presents the game in a
+resizable Full HD window.
 
-MindTheGame is an all-ages movement puzzle adventure designed for keyboard
-play and EEG input. The first target is a windowed C++ game using the
-OuluBSD Ultimate++ fork, with a Full HD presentation.
+The player travels through the city, cafeteria and lab as one continuous
+journey. The keyboard simulates discrete brain-computer-interface commands.
+A headless game core supports automated testing without opening a window or
+connecting EEG hardware.
 
-**Design stage.** This repository contains documentation and level sketches.
-There is no playable build yet.
+## Current state
+
+The repository has an early playable prototype. It draws a title screen and
+three map areas, accepts keyboard input and contains a hidden lab room.
+Movement, level geometry, transitions and the hidden route are still being
+developed.
+
+## Controls
+
+- Arrow keys move in the corresponding visible direction.
+- During a jump, arrows nudge sideways relative to the run.
+- A keeps moving, S/D turn, F starts a jump, Q extends it, W stops, and E
+  uses or talks to an entity.
+- Z/X rotate the map and viewport.
+
+## Development
+
+See [AGENTS.md](AGENTS.md) for architecture and build instructions.
 
 - [Game and presentation](docs/game.md)
-- [Commands, movement and scoring](docs/movement.md)
-- [Level sketches and map symbols](docs/levels.md)
-- [Hidden encounters (spoilers)](docs/secrets.md)
-- [C++ and Ultimate++ development](docs/development.md)
+- [Commands and movement](docs/movement.md)
+- [Level sketches](docs/levels.md)
+- [Hidden encounters](docs/secrets.md)
 
-Released under the [GNU General Public License version 3](LICENSE).
+Build on Linux with:
+
+    ~/bin/uppbuilder MindTheGame -a ~/OuluBSD/BazaarCore/staged/uppsrc \
+      --bazaarcore ~/OuluBSD/BazaarCore
+
+The game is free software under [GPL-3.0](LICENSE).
